@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Hunter Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="particles"></div>
+    <header class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow">Secret Hunter Rank System</span>
+            <h1>Discover hidden secrets, earn ranks, and shape the ultimate treasure community.</h1>
+            <p>Track daily challenges, unlock achievement badges, vote on tips, and explore interactive maps across your favorite adventure games.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary">Join the hunt</button>
+                <button class="btn btn-secondary">Explore challenges</button>
+            </div>
+        </div>
+        <div class="hero-panel glass">
+            <div class="panel-header">
+                <h2>Legendary Discoverer</h2>
+                <span class="rank-pill">Rank: Treasure Hunter</span>
+            </div>
+            <div class="xp-meter">
+                <div class="xp-fill" id="xpFill"></div>
+            </div>
+            <div class="xp-summary">
+                <div><strong id="currentXP">440</strong> XP</div>
+                <div><span id="xpToNext">160</span> XP to Secret Master</div>
+            </div>
+            <div class="progress-cards">
+                <div class="progress-card">
+                    <h3>Tips Posted</h3>
+                    <p>120 XP</p>
+                </div>
+                <div class="progress-card">
+                    <h3>Chest Confirms</h3>
+                    <p>90 XP</p>
+                </div>
+                <div class="progress-card">
+                    <h3>Screenshots</h3>
+                    <p>80 XP</p>
+                </div>
+                <div class="progress-card">
+                    <h3>Helped Players</h3>
+                    <p>150 XP</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section grid-2">
+            <article class="glass card">
+                <div class="section-label">Daily Secret Challenge</div>
+                <h2>Find today’s hidden treasure.</h2>
+                <p id="dailyChallenge">Loading challenge…</p>
+                <div class="challenge-meta">
+                    <span>Earned badges: <strong id="challengeBadgeCount">0</strong></span>
+                    <span>Streak: <strong>4 days</strong></span>
+                </div>
+                <div class="badge-row" id="dailyBadges"></div>
+            </article>
+            <article class="glass card">
+                <div class="section-label">Secret of the Week</div>
+                <h2>Rare spotlight secret</h2>
+                <p id="secretOfWeek">Loading weekly secret…</p>
+                <div class="secret-highlights">
+                    <span>Difficulty: <strong id="secretDifficulty">Hard</strong></span>
+                    <span>Game: <strong id="secretGame">Genshin Impact</strong></span>
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">Achievement Badges</span>
+                    <h2>Collectible milestones</h2>
+                </div>
+                <button class="btn btn-tertiary" id="showAllBadges">View all badges</button>
+            </div>
+            <div class="badge-grid" id="badgeGrid"></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">Community Voting</span>
+                    <h2>Top tips from treasure hunters</h2>
+                </div>
+                <span class="hint">Best tips rise to the top.</span>
+            </div>
+            <div id="tipsList" class="tips-list"></div>
+        </section>
+
+        <section class="section grid-2">
+            <article class="glass card">
+                <div class="section-label">Interactive Game Maps</div>
+                <h2>Zoom, filter, and track secrets.</h2>
+                <div class="map-controls">
+                    <select id="gameFilter">
+                        <option value="all">All games</option>
+                        <option value="genshin">Genshin Impact</option>
+                        <option value="wuthering">Wuthering Waves</option>
+                        <option value="elden">Elden Ring</option>
+                        <option value="cyberpunk">Cyberpunk 2077</option>
+                    </select>
+                    <select id="chestTypeFilter">
+                        <option value="all">All chest types</option>
+                        <option value="standard">Standard</option>
+                        <option value="rare">Rare</option>
+                        <option value="legendary">Legendary</option>
+                    </select>
+                </div>
+                <div class="map-preview glass" id="mapPreview">
+                    <div class="map-pin">📍</div>
+                    <div class="map-wave"></div>
+                </div>
+                <div class="map-list" id="mapLocations"></div>
+            </article>
+            <article class="glass card">
+                <div class="section-label">Progress Tracker</div>
+                <h2>Track completion across games.</h2>
+                <div class="tracker-summary">
+                    <div><strong id="completionPercent">72%</strong> overall completion</div>
+                    <div>Favorites: <strong>8</strong></div>
+                </div>
+                <div id="progressTracker" class="progress-tracker"></div>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">Advanced Search Filters</span>
+                    <h2>Find secrets by any criteria</h2>
+                </div>
+            </div>
+            <form id="searchForm" class="filter-form">
+                <label>
+                    Game
+                    <select id="searchGame">
+                        <option value="all">All</option>
+                        <option value="genshin">Genshin Impact</option>
+                        <option value="wuthering">Wuthering Waves</option>
+                        <option value="elden">Elden Ring</option>
+                        <option value="cyberpunk">Cyberpunk 2077</option>
+                    </select>
+                </label>
+                <label>
+                    Region
+                    <input type="text" id="searchRegion" placeholder="e.g. Fontaine, Ley Line" />
+                </label>
+                <label>
+                    Difficulty
+                    <select id="searchDifficulty">
+                        <option value="all">All</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </label>
+                <label>
+                    Reward Type
+                    <select id="searchReward">
+                        <option value="all">All</option>
+                        <option value="artifacts">Artifacts</option>
+                        <option value="currency">Currency</option>
+                        <option value="materials">Materials</option>
+                    </select>
+                </label>
+                <button class="btn btn-primary" type="submit">Search secrets</button>
+            </form>
+        </section>
+
+        <section class="section grid-2">
+            <article class="glass card">
+                <div class="section-label">Personalized Dashboard</div>
+                <h2>Your favorite secrets at a glance.</h2>
+                <ul class="dashboard-list">
+                    <li>Favorite secrets: <strong>12</strong></li>
+                    <li>Recently viewed: <strong>Waterfall cave, Misty Peaks</strong></li>
+                    <li>Saved maps: <strong>5 routes</strong></li>
+                    <li>Reputation score: <strong>985</strong></li>
+                </ul>
+            </article>
+            <article class="glass card">
+                <div class="section-label">Screenshot-Based Location Finder</div>
+                <h2>Upload an image. Get help finding the secret.</h2>
+                <div class="upload-box">
+                    <input type="file" id="screenshotUpload" accept="image/*">
+                    <div id="uploadPreview" class="upload-preview">No screenshot selected.</div>
+                </div>
+                <p class="hint">Community or AI can help identify secret locations from uploads.</p>
+            </article>
+        </section>
+
+        <section class="section grid-3">
+            <article class="glass mini-card">
+                <h3>Hidden Lore Database</h3>
+                <p>Collect secret story details, character lore, and unexplained mysteries.</p>
+            </article>
+            <article class="glass mini-card">
+                <h3>Easter Egg Encyclopedia</h3>
+                <p>Search dev jokes, pop-culture references, hidden rooms, and rare encounters.</p>
+            </article>
+            <article class="glass mini-card">
+                <h3>Video Guides</h3>
+                <p>Embed clips that show chest locations, solutions, and secret paths.</p>
+            </article>
+        </section>
+
+        <section class="section grid-3">
+            <article class="glass mini-card">
+                <h3>Community Routes</h3>
+                <p>Create and rate routes like Primogem farming, rare loot, and chest runs.</p>
+            </article>
+            <article class="glass mini-card">
+                <h3>Game Forums</h3>
+                <p>Discuss Genshin Impact, Wuthering Waves, Minecraft, and GTA V secrets.</p>
+            </article>
+            <article class="glass mini-card">
+                <h3>Seasonal Events</h3>
+                <p>Summer Treasure Hunt, Halloween Easter Egg Contest, Winter discovery challenge.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Secret Hunter Hub • Built for explorers and community treasure hunters.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
